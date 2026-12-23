@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     '/api/reports/**': ['./node_modules/@fontsource/ibm-plex-sans-arabic/files/*-normal.woff2'],
     '/reports/**': ['./node_modules/@fontsource/ibm-plex-sans-arabic/files/*-normal.woff2'],
   },
+  // أداة سوات: ملفات ثابتة في public/swot
+  async rewrites() {
+    return [{ source: '/swot', destination: '/swot/index.html' }];
+  },
   async headers() {
     return [
       {
@@ -21,6 +25,13 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
+        source: '/swot/:path*',
+        headers: [
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {
