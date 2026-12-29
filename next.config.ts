@@ -12,9 +12,12 @@ const nextConfig: NextConfig = {
     '/api/reports/**': ['./node_modules/@fontsource/ibm-plex-sans-arabic/files/*-normal.woff2'],
     '/reports/**': ['./node_modules/@fontsource/ibm-plex-sans-arabic/files/*-normal.woff2'],
   },
-  // أداة سوات: ملفات ثابتة في public/swot
+  // مساعدك في التخطيط (تحليل SWOT وبناء الخطة): ملفات ثابتة في public/swot
   async rewrites() {
-    return [{ source: '/swot', destination: '/swot/index.html' }];
+    return [
+      { source: '/swot', destination: '/swot/index.html' },
+      { source: '/swot/plan', destination: '/swot/plan.html' },
+    ];
   },
   async headers() {
     return [
