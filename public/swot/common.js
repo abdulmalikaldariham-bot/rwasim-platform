@@ -28,7 +28,7 @@ const store = {
 };
 let toastTimer;
 function toast(msg) {
-  const t = $('#toast'), open = $('dialog[open]');
+  const t = $('#toast'), open = [...document.querySelectorAll('dialog[open]')].pop();
   (open || document.body).append(t); // فوق النافذة المفتوحة إن وُجدت
   t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
